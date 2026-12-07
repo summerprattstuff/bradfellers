@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holiday Lesson Packages - Fellers. Indianapolis.</title>
+  <meta name="description" content="Give something special this Christmas: Fellers holiday lesson packages. Buy 6 lessons and get 1 free, or buy 12 and get a lesson and a 9-hole playing lesson free. Valid until 7/1/2027.">
+  <meta property="og:title" content="Fellers Holiday Lesson Packages">
+  <meta property="og:description" content="Buy 6 lessons, get 1 free. Buy 12, get a lesson and a 9-hole playing lesson free.">
+  <meta property="og:image" content="https://bradfellers.com/holiday/lesson-package-6.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,460;0,9..144,560;1,9..144,460;1,9..144,560&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="../logo.png">
+  <style>
+    :root {
+      --paper: #f3efe6;
+      --paper-2: #e8e2d4;
+      --white: #faf8f3;
+      --ink: #171915;
+      --ink-soft: #3e433c;
+      --muted: #5e645c;
+      --green: #1c3d32;
+      --green-2: #163229;
+      --line: rgba(23, 25, 21, 0.14);
+      --line-light: rgba(243, 239, 230, 0.22);
+      --brass: #8d7349;
+      --gold: #c6aa74;
+      --serif: "Fraunces", "Iowan Old Style", Palatino, serif;
+      --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+      --nav: 5.5rem;
+      --wrap: 72rem;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; }
+    a { color: inherit; }
+    ::selection { background: var(--green); color: var(--paper); }
+
+    .skip {
+      position: absolute; left: 1rem; top: -4rem;
+      background: var(--ink); color: var(--paper);
+      padding: 0.6rem 0.9rem; z-index: 20;
+    }
+    .skip:focus { top: 1rem; }
+    .wrap { width: min(var(--wrap), calc(100% - 2.5rem)); margin-inline: auto; }
+
+    /* ---- header (same as the homepage) ---- */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      height: var(--nav);
+      display: flex; align-items: center;
+      background: rgba(243, 239, 230, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled { border-bottom-color: var(--line); }
+    .nav-inner {
+      width: min(var(--wrap), calc(100% - 2.5rem));
+      margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+    }
+    .wordmark { display: flex; align-items: center; text-decoration: none; line-height: 0; }
+    .wordmark img { height: 4.4rem; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { text-decoration: none; font-size: 0.92rem; color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      text-decoration: none; border: 1px solid var(--green); color: var(--green);
+      padding: 0.55rem 0.9rem; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .nav-links a.nav-cta:hover { background: var(--green); color: var(--paper); }
+    .nav-links a.nav-cta-fill { background: var(--green); color: var(--paper); }
+    .nav-links a.nav-cta-fill:hover { background: var(--green-2); color: var(--paper); }
+    .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .menu-btn {
+      display: none; background: none; border: 1px solid var(--line);
+      padding: 0.45rem 0.7rem; font: inherit; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem;
+    }
+
+    /* ---- hero ---- */
+    .hero { background: var(--green); color: var(--paper); position: relative; overflow: hidden; }
+    .hero-inner {
+      width: min(var(--wrap), calc(100% - 2.5rem));
+      margin-inline: auto;
+      padding: 4rem 0 3.8rem;
+      display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 4rem; align-items: end;
+      position: relative; z-index: 1;
+    }
+    .eyebrow {
+      margin: 0 0 1.25rem; letter-spacing: 0.18em; text-transform: uppercase;
+      font-size: 0.75rem; font-weight: 500; color: var(--gold);
+    }
+    h1 {
+      font-family: var(--serif); font-weight: 460;
+      font-size: clamp(3rem, 6vw, 5.4rem); line-height: 0.95; letter-spacing: -0.03em; margin: 0;
+    }
+    h1 em { font-style: italic; font-weight: 460; color: var(--gold); }
+    .lede {
+      max-width: 36rem; margin: 1.5rem 0 0; font-weight: 300; font-size: 1.18rem; line-height: 1.55;
+      color: rgba(243, 239, 230, 0.88);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+    .btn {
+      display: inline-block; text-decoration: none;
+      background: var(--paper); color: var(--green);
+      padding: 0.9rem 1.2rem; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border: 1px solid var(--paper);
+    }
+    .btn:hover { background: transparent; color: var(--paper); }
+    .btn-ghost { background: transparent; color: var(--paper); border-color: rgba(243, 239, 230, 0.4); }
+    .btn-ghost:hover { background: var(--paper); color: var(--green); }
+    .hero-aside { border-top: 1px solid var(--line-light); padding-top: 1.25rem; }
+    .hero-aside p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1.25; }
+    .hero-aside .valid {
+      margin-top: 1rem; font-family: var(--sans); font-style: normal; font-size: 0.78rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 230, 0.72);
+    }
+    /* a few quiet gold glints, echoing the flyers */
+    .glint { position: absolute; width: 22px; height: 22px; pointer-events: none; opacity: 0.85; }
+    .glint path { fill: var(--gold); }
+
+    /* ---- packages ---- */
+    section { padding: 5rem 0; }
+    section[id] { scroll-margin-top: 6rem; }
+    .kicker {
+      margin: 0 0 0.8rem; letter-spacing: 0.16em; text-transform: uppercase;
+      font-size: 0.75rem; font-weight: 500; color: var(--brass);
+    }
+    h2 {
+      font-family: var(--serif); font-weight: 460;
+      font-size: clamp(2.2rem, 4vw, 3.3rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0;
+    }
+    h2 em { font-style: italic; }
+    .packages { background: var(--white); }
+    .packages-head { display: flex; justify-content: space-between; gap: 2rem; align-items: end; margin-bottom: 2.5rem; }
+    .packages-head p { max-width: 26rem; margin: 0; color: var(--muted); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .pkg { padding: 2.4rem 2.4rem 2.6rem 0; display: flex; flex-direction: column; }
+    .pkg + .pkg { padding-left: 2.4rem; padding-right: 0; border-left: 1px solid var(--line); }
+    .pkg .buy-label {
+      margin: 0; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.75rem; font-weight: 500; color: var(--muted);
+    }
+    .pkg .big {
+      margin: 0.3rem 0 0; font-family: var(--serif); font-weight: 460;
+      font-size: clamp(2.6rem, 4.5vw, 3.6rem); line-height: 1; letter-spacing: -0.02em; color: var(--green);
+    }
+    .pkg .rate {
+      margin: 0.55rem 0 0; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.75rem; font-weight: 500; color: var(--brass);
+    }
+    .pkg .plus { margin: 1.8rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+    .pkg .get {
+      margin: 0.3rem 0 0; font-family: var(--serif); font-weight: 460;
+      font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.15; color: var(--ink);
+    }
+    .pkg .get em { font-style: italic; color: var(--brass); }
+    .pkg .note { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.95rem; }
+    .pkg .buy {
+      margin-top: auto; padding-top: 2rem;
+    }
+    .btn-ink {
+      display: inline-block; text-decoration: none;
+      background: var(--green); color: var(--paper); border: 1px solid var(--green);
+      letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.82rem; padding: 0.95rem 1.2rem;
+    }
+    .btn-ink:hover { background: var(--green-2); }
+    .btn-line { background: transparent; color: var(--green); }
+    .btn-line:hover { background: var(--green); color: var(--paper); }
+
+    .how { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .how .step { border-top: 1px solid var(--ink); padding-top: 1rem; }
+    .how .num { font-variant-numeric: tabular-nums; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--brass); }
+    .how strong { display: block; font-family: var(--serif); font-weight: 460; font-size: 1.45rem; margin: 0.3rem 0 0.4rem; }
+    .how p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+
+    /* ---- flyers ---- */
+    .flyers { background: var(--paper-2); }
+    .flyers-head p { margin: 0.75rem 0 0; color: var(--muted); max-width: 34rem; }
+    .flyer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+    .flyer-grid figure { margin: 0; }
+    .flyer-grid img { display: block; width: 100%; height: auto; box-shadow: 0 1px 0 var(--line); }
+    .flyer-grid figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.7rem; font-size: 0.92rem; color: var(--ink-soft); }
+    .flyer-grid figcaption a { color: var(--green); }
+
+    /* ---- close ---- */
+    .visit-close { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: end; }
+    .visit-close p { color: var(--ink-soft); margin: 1rem 0 0; max-width: 34rem; }
+    .visit-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: flex-end; }
+
+    footer { border-top: 1px solid var(--line); padding: 1.4rem 0 2rem; }
+    .foot {
+      display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .foot a { color: var(--ink-soft); }
+
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-block; }
+      .wordmark img { height: 3.6rem; }
+      .nav-links {
+        display: none; position: absolute; top: var(--nav); left: 0; right: 0;
+        background: var(--paper); border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start; padding: 1rem 1.25rem 1.25rem; gap: 0.9rem;
+      }
+      .nav-links.open { display: flex; }
+      .hero-inner, .split, .how, .flyer-grid, .visit-close { grid-template-columns: 1fr; }
+      .hero-inner { padding: 3.2rem 0 3rem; gap: 2.2rem; }
+      .pkg, .pkg + .pkg { padding: 2rem 0; border-left: 0; }
+      .pkg + .pkg { border-top: 1px solid var(--line); }
+      .packages-head { flex-direction: column; align-items: start; }
+      .visit-actions { justify-content: flex-start; }
+      .glint.hide-sm { display: none; }
+      section { padding: 3.8rem 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="../"><img src="../logo.png" alt="Fellers"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../#programs">Programs</a></li>
+        <li><a href="../#method">Approach</a></li>
+        <li><a href="../#founder">Brad</a></li>
+        <li><a href="../#team">Team</a></li>
+        <li><a href="../#places">Where</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li class="nav-actions">
+          <a class="nav-cta" href="tel:13177504715">Call</a>
+          <a class="nav-cta" href="sms:+13177504715">Text</a>
+          <a class="nav-cta nav-cta-fill" href="mailto:bfellers@pga.com">Email</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <svg class="glint" style="left:8%;top:14%" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+      <svg class="glint hide-sm" style="left:52%;top:20%;width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+      <svg class="glint" style="right:6%;top:12%;width:30px;height:30px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+      <svg class="glint hide-sm" style="right:30%;bottom:14%;width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Holiday lesson packages</p>
+          <h1>Give something<br><em>special this Christmas</em></h1>
+          <p class="lede">Buy a package of lessons at your current rate, and we add free lessons on top. For yourself, or as a gift for the golfer in your life.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://square.link/u/itxgGYZ9" target="_blank" rel="noopener">Buy a package</a>
+            <a class="btn btn-ghost" href="#packages">See the packages</a>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <p>Six lessons, one free. Twelve lessons, a lesson and nine holes free.</p>
+          <p class="valid">Valid until 7/1/2027</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="packages" id="packages">
+      <div class="wrap">
+        <div class="packages-head">
+          <div>
+            <p class="kicker">Lesson packages</p>
+            <h2>Two packages. <em>Free lessons on top.</em></h2>
+          </div>
+          <p>Both are paid at your current lesson rate. Packages are valid until July 1, 2027.</p>
+        </div>
+        <div class="split">
+          <article class="pkg">
+            <p class="buy-label">Purchase</p>
+            <p class="big">6 Lessons</p>
+            <p class="rate">At your current rate</p>
+            <div class="plus">
+              <p class="buy-label">And receive</p>
+              <p class="get">1 Lesson <em>free</em></p>
+            </div>
+            <div class="buy">
+              <a class="btn-ink" href="https://square.link/u/itxgGYZ9" target="_blank" rel="noopener">Buy the 6-lesson package</a>
+            </div>
+          </article>
+          <article class="pkg">
+            <p class="buy-label">Purchase</p>
+            <p class="big">12 Lessons</p>
+            <p class="rate">At your current rate</p>
+            <div class="plus">
+              <p class="buy-label">And receive</p>
+              <p class="get">1 Lesson &amp; 1 Playing Lesson <em>free</em></p>
+              <p class="note">The playing lesson is 9 holes.</p>
+            </div>
+            <div class="buy">
+              <a class="btn-ink" href="https://square.link/u/itxgGYZ9" target="_blank" rel="noopener">Buy the 12-lesson package</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="how">
+          <div class="step">
+            <span class="num">01</span>
+            <strong>Pick a package</strong>
+            <p>Six lessons or twelve, for you or as a gift.</p>
+          </div>
+          <div class="step">
+            <span class="num">02</span>
+            <strong>Pay through Square</strong>
+            <p>The checkout asks you to enter the amount: your current lesson rate times six or twelve. Not sure of your rate? Text Brad.</p>
+          </div>
+          <div class="step">
+            <span class="num">03</span>
+            <strong>Book your lessons</strong>
+            <p>Text or email Brad to schedule, any time before July 1, 2027.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flyers" id="flyers">
+      <div class="wrap">
+        <div class="flyers-head">
+          <p class="kicker">Share it</p>
+          <h2>The flyers</h2>
+          <p>Send one to someone who would love a better game this year. Each flyer has a QR code that opens the same checkout.</p>
+        </div>
+        <div class="flyer-grid">
+          <figure>
+            <img src="lesson-package-6.jpg" alt="Flyer: Lesson Package. Purchase 6 lessons at your current rate and receive 1 lesson free. Valid until 7/1/2027." width="2000" height="1429" loading="lazy">
+            <figcaption><span>6-lesson package</span> <a href="lesson-package-6.jpg" download>Download</a></figcaption>
+          </figure>
+          <figure>
+            <img src="lesson-package-12.jpg" alt="Flyer: Lesson Package. Purchase 12 lessons at your current rate and receive 1 lesson and 1 nine-hole playing lesson free. Valid until 7/1/2027." width="2000" height="1429" loading="lazy">
+            <figcaption><span>12-lesson package</span> <a href="lesson-package-12.jpg" download>Download</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="wrap visit-close">
+        <div>
+          <p class="kicker">Questions</p>
+          <h2>Ask Brad.</h2>
+          <p>Buying as a gift, or want to check your rate before you pay? Send a text or an email and we will sort it out.</p>
+        </div>
+        <div class="visit-actions">
+          <a class="btn-ink btn-line" href="sms:+13177504715">Text Brad</a>
+          <a class="btn-ink" href="mailto:bfellers@pga.com?subject=Holiday%20lesson%20package">Email Brad</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>Fellers · Indianapolis</span>
+      <span>Intelligent. Direct. Glad you’re here.</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById("nav");
+    const toggle = document.querySelector(".menu-btn");
+    const links = document.getElementById("nav-links");
+    const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+    onScroll();
+    document.addEventListener("scroll", onScroll, { passive: true });
+    toggle.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    links.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        links.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  </script>
+</body>
+</html>

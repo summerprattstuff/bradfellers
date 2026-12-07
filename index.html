@@ -608,6 +608,38 @@
     }
     .foot a { color: var(--ink-soft); }
 
+
+    /* ---- announcement banner ---- */
+    .announce {
+      background: var(--green-2);
+      color: var(--paper);
+      font-size: 0.88rem;
+      line-height: 1.4;
+      text-align: center;
+      padding: 0.65rem 1.25rem;
+    }
+    .announce a {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 0.3rem 0.75rem;
+      text-decoration: none;
+    }
+    .announce .tag {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #c6aa74;
+    }
+    .announce .go {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(243, 239, 230, 0.5);
+    }
+    .announce a:hover .go { text-decoration-color: var(--paper); }
+
     @media (max-width: 900px) {
       .menu-btn { display: inline-block; }
       .wordmark img { height: 3.6rem; }
@@ -655,6 +687,13 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <aside class="announce" aria-label="Announcement">
+    <a href="holiday/">
+      <span class="tag">&#10022; Holiday lesson packages</span>
+      <span>Buy 6 lessons, get 1 free. Buy 12, get a lesson and a 9-hole playing lesson free.</span>
+      <span class="go">See the packages</span>
+    </a>
+  </aside>
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="wordmark" href="#top"><img src="logo.png" alt="Fellers"></a>
@@ -665,6 +704,7 @@
         <li><a href="#founder">Brad</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#places">Where</a></li>
+        <li><a href="pricing/">Pricing</a></li>
         <li class="nav-actions">
           <a class="nav-cta" href="tel:13177504715">Call</a>
           <a class="nav-cta" href="sms:+13177504715">Text</a>
