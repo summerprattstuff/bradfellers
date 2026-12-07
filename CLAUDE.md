@@ -1,25 +1,33 @@
 # Project instructions
 
-## Git branch: always use `dev`
+This session is on Aimee's Mac. The repo is cloned at `/Users/aimeespratt/Fellers`, directly in her home folder. Work there. Do not use a cloud session. If this session is not already that local folder, stop and tell her to start a local session in `/Users/aimeespratt/Fellers`.
 
-- All development happens on the `dev` branch. Do not create, switch to, or push any other branch (including auto-named `claude/...` branches) unless the owner explicitly asks.
-- If a session starts on a different branch, switch to `dev` first (`git fetch origin dev && git checkout dev`) and pull the latest before editing.
-- The owner reviews changes locally in the browser before anything goes to GitHub. Do not commit or push until the owner says to.
+## Git
 
-## Start of every chat: tell the owner these two things first
+- The only branch to edit, commit, and push is `dev`.
+- Do not create, switch to, or push any other branch. That includes `main` and branches named `claude/...`.
+- If the checkout is not `dev`, run `git fetch origin` and `git switch dev` before editing. Pull when `origin/dev` has new commits.
+- Commit only after she has looked at the preview and asked you to commit.
+- Push only when she asks, and only to `dev`.
 
-In the first reply of every new chat, before anything else, tell the owner:
+## Preview
 
-1. **Choose your local machine from the location options - never the cloud.**
-2. **Run this exact command in Terminal to start your local server:**
+Aimee does not use Terminal. Start the preview server yourself from `/Users/aimeespratt/Fellers`. Do not ask her to run a command.
 
-   ```bash
-   cd ~/Documents/website/bradfellers && python3 -m http.server 8000
-   ```
+```bash
+python3 -m http.server 8000
+```
 
-## Local preview server
+Run that in the background from the project folder. If port 8000 is already in use, pick another port and use it in the links below.
 
-- The owner runs the server themselves in Terminal (command above). Claude cannot start it: the Claude app is blocked by macOS from serving the Documents folder.
-- Before opening a page, check the server responds (`curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/`). If it doesn't, remind the owner of the command above.
-- Open pages in the owner's own default browser (`open <url>`), never in a Claude in-app browser tab.
-- Always write local links as clickable markdown links: [http://localhost:8000/](http://localhost:8000/), [http://localhost:8000/pricing/](http://localhost:8000/pricing/), [http://localhost:8000/holiday/](http://localhost:8000/holiday/).
+Confirm the server responds before opening a page:
+
+```bash
+curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/
+```
+
+Open the pages in her own browser with the `open` command. Do not use an in-app browser. Give her these links, and wait until she has looked at the site before committing:
+
+- [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+- [http://127.0.0.1:8000/pricing/](http://127.0.0.1:8000/pricing/)
+- [http://127.0.0.1:8000/holiday/](http://127.0.0.1:8000/holiday/)
