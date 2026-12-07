@@ -95,7 +95,7 @@
       width: min(var(--wrap), calc(100% - 2.5rem));
       margin-inline: auto;
       padding: 4rem 0 3.8rem;
-      display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 4rem; align-items: end;
+      display: grid; grid-template-columns: 1fr; gap: 4rem; align-items: end;
       position: relative; z-index: 1;
     }
     .eyebrow {
@@ -104,32 +104,61 @@
     }
     h1 {
       font-family: var(--serif); font-weight: 460;
-      font-size: clamp(3rem, 6vw, 5.4rem); line-height: 0.95; letter-spacing: -0.03em; margin: 0;
+      font-size: clamp(3.4rem, 7vw, 6.4rem); line-height: 0.92; letter-spacing: -0.03em; margin: 0;
     }
     h1 em { font-style: italic; font-weight: 460; color: var(--gold); }
     .lede {
-      max-width: 36rem; margin: 1.5rem 0 0; font-weight: 300; font-size: 1.18rem; line-height: 1.55;
+      max-width: 38rem; margin: 1.75rem 0 0; font-weight: 300; font-size: 1.2rem; line-height: 1.55;
       color: rgba(243, 239, 230, 0.88);
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
     .btn {
       display: inline-block; text-decoration: none;
       background: var(--paper); color: var(--green);
-      padding: 0.9rem 1.2rem; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.85rem 1.15rem; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
       border: 1px solid var(--paper);
     }
     .btn:hover { background: transparent; color: var(--paper); }
     .btn-ghost { background: transparent; color: var(--paper); border-color: rgba(243, 239, 230, 0.4); }
     .btn-ghost:hover { background: var(--paper); color: var(--green); }
-    .hero-aside { border-top: 1px solid var(--line-light); padding-top: 1.25rem; }
-    .hero-aside p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1.25; }
-    .hero-aside .valid {
-      margin-top: 1rem; font-family: var(--sans); font-style: normal; font-size: 0.78rem;
-      letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 230, 0.72);
+    /* ---- holiday sparkle ---- */
+    .sparkly { position: relative; overflow: hidden; }
+    .sparkly > .wrap, .sparkly > .hero-inner { position: relative; z-index: 1; }
+    .sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    .sparkles svg {
+      position: absolute; width: var(--s, 18px); height: var(--s, 18px);
+      fill: var(--gold); opacity: 0.85;
+      filter: drop-shadow(0 0 6px rgba(198, 170, 116, 0.75));
+      animation: twinkle var(--t, 4s) ease-in-out var(--d, 0s) infinite;
     }
-    /* a few quiet gold glints, echoing the flyers */
-    .glint { position: absolute; width: 22px; height: 22px; pointer-events: none; opacity: 0.85; }
-    .glint path { fill: var(--gold); }
+    .sparkles.on-light svg { fill: var(--brass); opacity: 0.55; filter: drop-shadow(0 0 4px rgba(198, 170, 116, 0.5)); }
+    .sparkles .dot {
+      position: absolute; width: 4px; height: 4px; border-radius: 50%;
+      background: #f6e7c4; box-shadow: 0 0 8px 2px rgba(198, 170, 116, 0.6);
+      animation: twinkle var(--t, 3s) ease-in-out var(--d, 0s) infinite;
+    }
+    .sparkles.on-light .dot { background: var(--gold); box-shadow: 0 0 6px 1px rgba(198, 170, 116, 0.45); }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(0.55) rotate(20deg); opacity: 0.3; }
+    }
+    /* warm bokeh glow in the hero, like the lights on the flyers */
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 78% 30%, rgba(198, 170, 116, 0.22), transparent 28%),
+        radial-gradient(circle at 92% 75%, rgba(198, 170, 116, 0.14), transparent 22%),
+        radial-gradient(circle at 60% 85%, rgba(198, 170, 116, 0.10), transparent 18%),
+        radial-gradient(circle at 12% 90%, rgba(198, 170, 116, 0.10), transparent 20%);
+    }
+    .kicker::before { content: "\2726"; color: var(--gold); margin-right: 0.5em; letter-spacing: 0; }
+    .eyebrow::before { content: "\2726"; margin-right: 0.5em; letter-spacing: 0; }
+    .pkg .get em::after { content: " \2726"; font-style: normal; font-size: 0.6em; vertical-align: 0.5em; color: var(--gold); }
+    .sparkle-rule {
+      display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+      margin: 2.5rem 0 0; color: var(--gold);
+    }
+    .sparkle-rule::before, .sparkle-rule::after { content: ""; height: 1px; width: 6rem; background: var(--gold); opacity: 0.7; }
 
     /* ---- packages ---- */
     section { padding: 5rem 0; }
@@ -140,7 +169,7 @@
     }
     h2 {
       font-family: var(--serif); font-weight: 460;
-      font-size: clamp(2.2rem, 4vw, 3.3rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0;
+      font-size: clamp(2.2rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0;
     }
     h2 em { font-style: italic; }
     .packages { background: var(--white); }
@@ -181,7 +210,7 @@
     .how { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
     .how .step { border-top: 1px solid var(--ink); padding-top: 1rem; }
     .how .num { font-variant-numeric: tabular-nums; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--brass); }
-    .how strong { display: block; font-family: var(--serif); font-weight: 460; font-size: 1.45rem; margin: 0.3rem 0 0.4rem; }
+    .how strong { display: block; font-family: var(--serif); font-weight: 460; font-size: 1.7rem; margin: 0.35rem 0 0.6rem; }
     .how p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
 
     /* ---- flyers ---- */
@@ -220,10 +249,13 @@
       .pkg + .pkg { border-top: 1px solid var(--line); }
       .packages-head { flex-direction: column; align-items: start; }
       .visit-actions { justify-content: flex-start; }
-      .glint.hide-sm { display: none; }
+      .sparkles .hide-sm { display: none; }
       section { padding: 3.8rem 0; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .sparkles svg, .sparkles .dot { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -249,11 +281,27 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <svg class="glint" style="left:8%;top:14%" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
-      <svg class="glint hide-sm" style="left:52%;top:20%;width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
-      <svg class="glint" style="right:6%;top:12%;width:30px;height:30px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
-      <svg class="glint hide-sm" style="right:30%;bottom:14%;width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+    <section class="hero sparkly" id="top">
+      <div class="sparkles" aria-hidden="true">
+        <svg style="left:6%;top:12%;--t:4.2s;--d:0s;--s:22px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg class="hide-sm" style="left:30%;top:8%;--t:3.4s;--d:1.1s;--s:12px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg class="hide-sm" style="left:48%;top:22%;--t:5s;--d:0.4s;--s:16px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg style="right:6%;top:10%;--t:4.6s;--d:0.8s;--s:32px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg style="right:22%;top:34%;--t:3.8s;--d:1.6s;--s:20px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg style="right:12%;top:60%;--t:5.2s;--d:0.2s;--s:26px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg class="hide-sm" style="right:32%;bottom:12%;--t:4s;--d:2.1s;--s:14px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg style="left:58%;bottom:20%;--t:4.4s;--d:1.3s;--s:18px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg class="hide-sm" style="left:3%;bottom:18%;--t:3.6s;--d:0.6s;--s:14px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg style="right:4%;bottom:8%;--t:3.2s;--d:1.9s;--s:12px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <span class="dot" style="left:20%;top:20%;--t:3s;--d:0.3s"></span>
+        <span class="dot hide-sm" style="left:40%;top:14%;--t:2.6s;--d:1.2s"></span>
+        <span class="dot" style="right:30%;top:16%;--t:3.4s;--d:0.7s"></span>
+        <span class="dot" style="right:16%;top:44%;--t:2.8s;--d:1.8s"></span>
+        <span class="dot hide-sm" style="right:40%;top:52%;--t:3.2s;--d:0.1s"></span>
+        <span class="dot" style="left:66%;top:70%;--t:2.4s;--d:1.5s"></span>
+        <span class="dot" style="right:8%;bottom:28%;--t:3s;--d:0.9s"></span>
+        <span class="dot hide-sm" style="left:10%;bottom:8%;--t:3.6s;--d:2.2s"></span>
+      </div>
       <div class="hero-inner">
         <div>
           <p class="eyebrow">Holiday lesson packages</p>
@@ -264,14 +312,22 @@
             <a class="btn btn-ghost" href="#packages">See the packages</a>
           </div>
         </div>
-        <aside class="hero-aside">
-          <p>Six lessons, one free. Twelve lessons, a lesson and nine holes free.</p>
-          <p class="valid">Valid until 7/1/2027</p>
-        </aside>
       </div>
     </section>
 
-    <section class="packages" id="packages">
+    <section class="packages sparkly" id="packages">
+      <div class="sparkles on-light" aria-hidden="true">
+        <svg style="left:2%;top:6%;--t:4.4s;--d:0.5s;--s:16px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg style="right:3%;top:4%;--t:5s;--d:1.4s;--s:22px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg class="hide-sm" style="left:48%;top:3%;--t:3.6s;--d:0.2s;--s:12px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg class="hide-sm" style="right:2%;top:48%;--t:4s;--d:2s;--s:14px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg style="left:1%;bottom:10%;--t:4.8s;--d:1s;--s:18px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg style="right:8%;bottom:6%;--t:3.4s;--d:0.7s;--s:12px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <span class="dot hide-sm" style="left:30%;top:5%;--t:3s;--d:1.1s"></span>
+        <span class="dot" style="right:20%;top:8%;--t:2.6s;--d:0.3s"></span>
+        <span class="dot hide-sm" style="left:3%;top:55%;--t:3.2s;--d:1.7s"></span>
+        <span class="dot" style="right:30%;bottom:4%;--t:2.8s;--d:0.9s"></span>
+      </div>
       <div class="wrap">
         <div class="packages-head">
           <div>
@@ -325,10 +381,21 @@
             <p>Text or email Brad to schedule, any time before July 1, 2027.</p>
           </div>
         </div>
+        <p class="sparkle-rule" aria-hidden="true">&#10022;</p>
       </div>
     </section>
 
-    <section class="flyers" id="flyers">
+    <section class="flyers sparkly" id="flyers">
+      <div class="sparkles on-light" aria-hidden="true">
+        <svg style="right:4%;top:8%;--t:4.6s;--d:0.3s;--s:24px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg class="hide-sm" style="right:18%;top:14%;--t:3.4s;--d:1.5s;--s:12px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg class="hide-sm" style="left:44%;top:6%;--t:4.2s;--d:0.9s;--s:16px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg style="left:2%;bottom:6%;--t:3.8s;--d:1.8s;--s:14px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg style="right:2%;bottom:12%;--t:5s;--d:0.6s;--s:18px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <span class="dot" style="right:10%;top:22%;--t:2.8s;--d:0.4s"></span>
+        <span class="dot hide-sm" style="left:60%;top:12%;--t:3.2s;--d:1.3s"></span>
+        <span class="dot" style="left:30%;bottom:3%;--t:3s;--d:2s"></span>
+      </div>
       <div class="wrap">
         <div class="flyers-head">
           <p class="kicker">Share it</p>
@@ -348,7 +415,15 @@
       </div>
     </section>
 
-    <section id="visit">
+    <section class="sparkly" id="visit">
+      <div class="sparkles on-light" aria-hidden="true">
+        <svg style="left:48%;top:18%;--t:4.4s;--d:0.4s;--s:18px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg class="hide-sm" style="right:4%;top:14%;--t:3.6s;--d:1.2s;--s:14px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg class="hide-sm" style="left:2%;bottom:16%;--t:3.8s;--d:0.8s;--s:12px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <svg style="right:28%;bottom:12%;--t:4.8s;--d:1.6s;--s:16px" viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z"/></svg>
+        <span class="dot" style="left:60%;top:40%;--t:3s;--d:0.2s"></span>
+        <span class="dot hide-sm" style="right:12%;bottom:30%;--t:2.6s;--d:1s"></span>
+      </div>
       <div class="wrap visit-close">
         <div>
           <p class="kicker">Questions</p>
