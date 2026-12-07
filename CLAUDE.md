@@ -1,6 +1,6 @@
 # Project instructions
 
-This session is on Aimee's Mac. The repo is cloned at `/Users/aimeespratt/Fellers`, directly in her home folder. Work there. Do not use a cloud session. If this session is not already that local folder, stop and tell her to start a local session in `/Users/aimeespratt/Fellers`.
+This session is on Aimee's Mac. The repo is cloned at `/Users/aimeepratt/Fellers`, directly in her home folder. Work there. Do not use a cloud session. If this session is not already that local folder, stop and tell her to start a local session in `/Users/aimeepratt/Fellers`.
 
 ## Git
 
@@ -12,7 +12,7 @@ This session is on Aimee's Mac. The repo is cloned at `/Users/aimeespratt/Feller
 
 ## Preview
 
-Aimee does not use Terminal. Start the preview server yourself from `/Users/aimeespratt/Fellers`. Do not ask her to run a command.
+Aimee does not use Terminal. Start the preview server yourself from `/Users/aimeepratt/Fellers`. Do not ask her to run a command.
 
 ```bash
 python3 -m http.server 8000
